@@ -1,0 +1,19 @@
+[build]
+builder = "nixpacks"
+
+[build.nixpacks]
+providers = ["php"]
+nixpacks = "{ pkgs = [\"php82\", \"php82Packages.composer\"] }"
+
+[deploy]
+startCommand = "php -S 0.0.0.0:${PORT:-8080}"
+restartPolicyMaxRetries = 3
+restartPolicyWindowMs = 60000
+
+[[services]]
+name = "web"
+startCommand = "php -S 0.0.0.0:${PORT:-8080}"
+
+[environments.production]
+PORT = "8080"
+APP_ENV = "production"
